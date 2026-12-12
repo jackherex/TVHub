@@ -9,7 +9,8 @@
 
 [![最新版本](https://img.shields.io/github/v/release/jackherex/TVHub?include_prereleases&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&logo=github&logoColor=white&labelColor=2E3136&color=3A6EA5)](https://github.com/jackherex/TVHub/releases)
 [![下载量](https://img.shields.io/github/downloads/jackherex/TVHub/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&logo=icloud&logoColor=white&labelColor=2E3136&color=2D8A68)](https://github.com/jackherex/TVHub/releases)
-![手机](https://img.shields.io/badge/%E6%89%8B%E6%9C%BA-Android-525D73?logo=android&logoColor=white&labelColor=2E3136)
+![Android](https://img.shields.io/badge/Android-arm64-525D73?logo=android&logoColor=white&labelColor=2E3136)
+![iPhone](https://img.shields.io/badge/iPhone-iOS%2015%2B-525D73?logo=apple&logoColor=white&labelColor=2E3136)
 ![电视](https://img.shields.io/badge/Apple%20TV-tvOS%2017%2B-525D73?logo=apple&logoColor=white&labelColor=2E3136)
 
 [下载](https://github.com/jackherex/TVHub/releases/latest) · [教程](TUTORIAL.md) · [不限数量安装](#不限数量安装第三方应用) · [能做什么](#能做什么) · [开始使用](#开始使用) · [你的数据](#你的数据) · [常见问题](#常见问题) · [许可证](#许可证与致谢)
@@ -87,7 +88,7 @@ TVHub 的做法是在电视上装一个「TVHub 容器」，其他应用都装�
 
 详细图文步骤见 **[使用教程](TUTORIAL.md)**，简单说就是：
 
-1. 在 [Releases](https://github.com/jackherex/TVHub/releases/latest) 下载 `TVHub-*-android-arm64.apk`，装到 Android 手机上。
+1. 在 [Releases](https://github.com/jackherex/TVHub/releases/latest) 下载：Android 装 `TVHub-*-android-arm64.apk`；iPhone 下载 `TVHub-*-ios-unsigned.ipa`，用 SideStore / AltStore / 爱思助手 / TrollStore 等工具签名安装。
 2. 手机和 Apple TV 连同一个 Wi‑Fi。打开 TVHub，在「设置 › 添加 Apple TV」里选择电视，输入电视上显示的配对码。
 3. 在「设置」登录 Apple ID（免费账号即可），然后在「应用」页点「安装容器」：先配对安装通道，再把 TVHub 容器装到电视上。
 4. 在电视上打开容器，回手机点「连接容器」，再「把证书发到电视」。
@@ -134,7 +135,7 @@ TVHub 只做来源索引：安装包直接从作者的 GitHub 下载，不经我
 <details>
 <summary><b>有 iPhone 版吗？</b></summary>
 
-在做，测试好了会在 Releases 发布。
+有，支持 iOS 15 及以上。苹果不允许直接安装 IPA，需要用 SideStore、AltStore、爱思助手、TrollStore 等工具签名后安装，具体见[教程](TUTORIAL.md#iphone-安装方法)。TVHub 无法上架 App Store：给电视装应用这个核心功能不符合苹果审核规则。
 </details>
 
 <details>
