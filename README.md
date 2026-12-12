@@ -5,14 +5,14 @@
 # TVHub
 
 **用手机管理你的 Apple TV：遥控、看电视画面、装应用。**
-免费 Apple ID 就能把 tvOS 应用签名装到电视上，不需要电脑。
+免费 Apple ID、不需要电脑，**第三方应用装多少个都行**，不受免费账号「最多 3 个」的限制。
 
 [![最新版本](https://img.shields.io/github/v/release/jackherex/TVHub?include_prereleases&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&logo=github&logoColor=white&labelColor=2E3136&color=3A6EA5)](https://github.com/jackherex/TVHub/releases)
 [![下载量](https://img.shields.io/github/downloads/jackherex/TVHub/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&logo=icloud&logoColor=white&labelColor=2E3136&color=2D8A68)](https://github.com/jackherex/TVHub/releases)
 ![手机](https://img.shields.io/badge/%E6%89%8B%E6%9C%BA-Android-525D73?logo=android&logoColor=white&labelColor=2E3136)
 ![电视](https://img.shields.io/badge/Apple%20TV-tvOS%2017%2B-525D73?logo=apple&logoColor=white&labelColor=2E3136)
 
-[下载](https://github.com/jackherex/TVHub/releases) · [能做什么](#能做什么) · [开始使用](#开始使用) · [你的数据](#你的数据) · [常见问题](#常见问题) · [许可证](#许可证与致谢)
+[下载](https://github.com/jackherex/TVHub/releases) · [不限数量安装](#不限数量安装第三方应用) · [能做什么](#能做什么) · [开始使用](#开始使用) · [你的数据](#你的数据) · [常见问题](#常见问题) · [许可证](#许可证与致谢)
 
 </div>
 
@@ -41,6 +41,20 @@
 <sub>截图用演示数据生成；电视端那张是按容器实际布局画的示意图。</sub>
 
 ---
+
+## 不限数量安装第三方应用
+
+用免费 Apple ID 直接签名安装，苹果限制**同一时间最多 3 个应用**，每 7 天最多注册 10 个 App ID。
+
+TVHub 的做法是在电视上装一个「TVHub 容器」，其他应用都装进容器里运行：
+
+- 只有容器本身占 1 个名额，**容器里的应用不占名额，想装几个装几个**，只受电视存储空间限制。
+- 在手机上点「获取」，下载完自动传到电视、装进容器，不需要电脑和 Xcode。
+- 每 7 天只需要续签容器这一个，不用逐个应用续签。
+- 在电视上用遥控器直接从容器里打开，也可以在手机上点「打开」。
+
+> [!NOTE]
+> 少数依赖系统扩展、后台服务或特殊权限的应用在容器里可能运行不正常，这类应用可以用「直接安装 IPA（不进容器）」安装，但会占免费账号的名额。
 
 ## 能做什么
 
@@ -98,6 +112,12 @@ App 里「设置 › 外部服务说明」也能看到这份说明。
 <summary><b>免费 Apple ID 签的应用能用多久？</b></summary>
 
 苹果规定免费账号签名 7 天有效。「应用」页会显示剩余天数，到期前点「续签」即可。
+</details>
+
+<details>
+<summary><b>真的能装很多个应用吗？</b></summary>
+
+能。免费账号的 3 个应用名额只算直接装到电视上的应用；装进 TVHub 容器的应用都在容器里运行，不另外占名额。数量只受电视存储空间限制。
 </details>
 
 <details>
