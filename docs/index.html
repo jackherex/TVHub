@@ -3,340 +3,410 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TVHub · 用手机管理你的 Apple TV</title>
-<meta name="description" content="TVHub：用手机遥控 Apple TV、看电视画面，免费 Apple ID 签名安装第三方 tvOS 应用，不限数量，不需要电脑。">
-<meta property="og:title" content="TVHub · 用手机管理你的 Apple TV">
+<title>TVHub - Apple TV 遥控与第三方应用安装工具</title>
+<meta name="description" content="TVHub 是一款用手机管理 Apple TV 的工具：遥控、看电视画面，免费 Apple ID 签名安装第三方 tvOS 应用，不限数量，不需要电脑。支持 Android 与 iPhone。">
+<meta property="og:title" content="TVHub - Apple TV 遥控与第三方应用安装工具">
 <meta property="og:description" content="遥控、看电视画面、免费 Apple ID 装第三方应用，不限数量，不需要电脑。">
 <meta property="og:image" content="https://jackherex.github.io/TVHub/images/09-tv-home.jpg">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/icon.png">
 <style>
   :root{
-    --bg:#f5f5f7; --card:#fff; --ink:#1d1d1f; --sub:#6e6e73; --line:#e5e5ea;
-    --dark:#111113; --green:#1f9d55;
-    --r:22px;
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    --ink:#111; --sub:#666; --mute:#999; --line:#ebebeb; --soft:#f7f7f8;
+    font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{background:#fff;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
   /* 顶栏 */
-  nav{position:sticky;top:0;z-index:10;background:rgba(245,245,247,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
-  nav .wrap{display:flex;align-items:center;height:56px;gap:28px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
-  .brand img{width:28px;height:28px;border-radius:7px}
-  nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--sub)}
-  nav .links a:hover{color:var(--ink)}
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+  .logo img{width:30px;height:30px;border-radius:8px}
+  .menu{margin-left:auto;display:flex;gap:28px;font-size:14px;color:var(--sub)}
+  .menu a:hover{color:var(--ink)}
+  .menu a.dl{color:#fff;background:var(--ink);border-radius:999px;padding:6px 16px}
+  .burger{display:none;margin-left:auto;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+  .burger span,.burger span::before,.burger span::after{display:block;width:16px;height:1.5px;background:var(--ink);margin:0 auto;position:relative;content:""}
+  .burger span::before{position:absolute;top:-5px}.burger span::after{position:absolute;top:5px}
 
-  /* 按钮：黑色主按钮 / 白色次按钮 */
-  .btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:600;transition:transform .15s,box-shadow .15s;white-space:nowrap}
-  .btn:hover{transform:translateY(-1px)}
-  .btn.primary{background:var(--dark);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-  .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}
-  .btn svg{width:20px;height:20px;flex:none}
-  .btn small{font-weight:400;opacity:.65;font-size:13px}
+  /* 小标签 */
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);letter-spacing:.04em}
+  .eyebrow::before{content:"";width:20px;height:1px;background:currentColor}
+  .center .eyebrow{justify-content:center}
+  .center .eyebrow::after{content:"";width:20px;height:1px;background:currentColor}
+
+  /* 按钮 */
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{flex:1;min-width:200px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;font-size:16px;font-weight:500;border:1px solid var(--line);background:#fff;transition:background .15s}
+  .btn:hover{background:var(--soft)}
+  .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.dark:hover{background:#2a2a2a}
+  .btn svg{width:18px;height:18px}
 
   /* 首屏 */
-  .hero{padding:80px 0 40px;text-align:center}
-  .hero .icon{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
-  .hero h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.02em;line-height:1.08;margin:28px 0 14px}
-  .hero p.lead{font-size:clamp(18px,2.3vw,23px);color:var(--sub);max-width:680px;margin:0 auto}
-  .hero p.lead b{color:var(--ink)}
-  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:36px 0 14px}
-  .ver{font-size:13px;color:var(--sub)}
-  .ver a{text-decoration:underline;text-underline-offset:3px}
-  .showcase{margin-top:56px;display:flex;justify-content:center;align-items:flex-end;gap:24px}
-  .showcase img{border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.14)}
-  .showcase .tv{width:min(760px,66%)}
-  .showcase .phone{width:min(260px,26%)}
+  .hero{padding:72px 0 64px;text-align:center}
+  .hero .icon{width:96px;height:96px;border-radius:22px;margin:0 auto 26px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  .hero h1{font-size:clamp(30px,5vw,46px);font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:18px 0 10px}
+  .hero .tag{color:var(--sub);font-size:15px}
+  .hero p.intro{max-width:640px;margin:26px auto 36px;color:#333;font-size:16.5px}
+  .hero .btns{max-width:560px;margin:0 auto}
+  .facts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--mute)}
+  .facts span+span::before{content:"·";margin-right:8px}
+  .hero .shot{margin:56px auto 0;max-width:900px;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.14)}
 
-  section{padding:96px 0}
-  h2{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.015em;line-height:1.15;text-align:center}
-  .kicker{text-align:center;color:var(--sub);font-size:19px;max-width:700px;margin:16px auto 0}
+  section{padding:96px 0;border-top:1px solid var(--line)}
+  section.soft{background:var(--soft)}
+  h2{font-size:clamp(26px,3.6vw,36px);font-weight:600;line-height:1.3;margin:14px 0 12px}
+  .lead{color:var(--sub);font-size:16px;max-width:620px}
 
-  /* 不限数量 */
-  .unlimited{background:var(--dark);color:#fff;border-radius:36px;padding:72px 56px;margin:0 24px;max-width:1120px}
-  @media(min-width:1168px){.unlimited{margin:0 auto}}
-  .unlimited h2{color:#fff}
-  .unlimited .kicker{color:#a1a1a6}
-  .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
-  .compare div{border-radius:var(--r);padding:32px;background:#1c1c1f}
-  .compare div.win{background:#fff;color:var(--ink)}
-  .compare .num{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em}
-  .compare .lbl{font-size:15px;margin-top:10px;opacity:.7}
-  .compare ul{margin-top:20px;list-style:none;font-size:15px}
-  .compare li{padding:6px 0 6px 26px;position:relative}
-  .compare li::before{content:"";position:absolute;left:0;top:14px;width:12px;height:2px;background:currentColor;opacity:.5}
-  .compare .win li::before{width:10px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);background:none;transform:rotate(-45deg);top:11px;opacity:1}
+  /* 01 产品：两栏 + 信息表 */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .two p{color:#333;margin-top:18px}
+  table.info{width:100%;border-collapse:collapse;font-size:15px}
+  table.info td{padding:15px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  table.info td:first-child{color:var(--mute);width:120px}
 
-  /* 功能卡片 */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
-  .feat{background:var(--card);border-radius:var(--r);padding:30px}
-  .feat .ic{width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;margin-bottom:18px}
-  .feat .ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .feat h3{font-size:20px;margin-bottom:8px}
-  .feat p{color:var(--sub);font-size:15px}
+  /* 02 三件事 */
+  .trio{display:grid;gap:96px;margin-top:64px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .row:nth-child(even) .pic{order:2}
+  .row .pic{background:var(--soft);border-radius:24px;padding:28px;display:flex;justify-content:center}
+  .row .pic img{max-height:560px;border-radius:14px}
+  .row .pic.wide img{max-height:none;width:100%}
+  .row .no{font-size:13px;color:var(--mute);letter-spacing:.08em}
+  .row h3{font-size:26px;font-weight:600;margin:8px 0 14px}
+  .row p{color:#333}
+  .row ul{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+  .row li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:#333}
+  .big{display:flex;gap:28px;margin-top:24px}
+  .big div b{display:block;font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+  .big div span{font-size:13px;color:var(--mute)}
+  .big .arrow{align-self:center;color:var(--mute);font-size:24px}
 
-  /* 截图横滑 */
-  .gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px 24px 24px;margin-top:8px;scrollbar-width:none}
-  .gallery::-webkit-scrollbar{display:none}
-  .gallery img{height:560px;border-radius:24px;scroll-snap-align:center;flex:none;box-shadow:0 14px 34px rgba(0,0,0,.08)}
-  .hint{text-align:center;color:var(--sub);font-size:13px}
+  /* 03 能力清单 */
+  ol.list{list-style:none;margin-top:48px;border-top:1px solid var(--line)}
+  ol.list li{display:grid;grid-template-columns:64px 220px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+  ol.list .n{color:var(--mute);font-size:13px;padding-top:3px}
+  ol.list b{font-weight:600}
+  ol.list p{color:var(--sub);font-size:15px}
 
-  /* 步骤 */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;counter-reset:s}
-  .step{background:var(--card);border-radius:var(--r);padding:28px;counter-increment:s}
-  .step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--dark);color:#fff;font-weight:700;margin-bottom:16px}
-  .step h3{font-size:18px;margin-bottom:6px}
-  .step p{color:var(--sub);font-size:14.5px}
-  .center{text-align:center;margin-top:36px}
+  /* 截图条 */
+  .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:48px;padding-bottom:8px;scrollbar-width:thin}
+  .strip img{height:480px;border-radius:18px;flex:none;scroll-snap-align:start}
+  .cap{font-size:13px;color:var(--mute);margin-top:12px}
 
-  /* 隐私 */
-  .privacy{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
-  .privacy div{background:var(--card);border-radius:var(--r);padding:28px}
-  .privacy h3{font-size:18px;margin-bottom:8px}
-  .privacy p{color:var(--sub);font-size:15px}
-  .note{color:var(--sub);font-size:14px;text-align:center;margin-top:24px}
-  .note a{text-decoration:underline;text-underline-offset:3px}
+  /* 04 使用流程 */
+  .steps{margin-top:48px;border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .step .n{font-size:13px;color:var(--mute);padding-top:4px}
+  .step b{font-size:18px;font-weight:600}
+  .step p{color:var(--sub);font-size:15px;margin-top:4px}
+  .more{margin-top:32px;font-size:15px}
+  .more a{border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+  /* 下载 + 最新发布 */
+  .dlgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;margin-top:48px;align-items:start}
+  .dlcard{border:1px solid var(--line);border-radius:20px;padding:26px 28px;display:flex;align-items:center;gap:18px;margin-bottom:14px;background:#fff;transition:border-color .15s}
+  .dlcard:hover{border-color:#bbb}
+  .dlcard svg{width:30px;height:30px;flex:none}
+  .dlcard b{display:block;font-size:17px;font-weight:600}
+  .dlcard span{font-size:13.5px;color:var(--sub)}
+  .dlcard .go{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+  aside.release{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+  aside.release .eyebrow{margin-bottom:14px}
+  aside.release .v{font-size:30px;font-weight:700}
+  aside.release .d{font-size:13px;color:var(--mute);margin:2px 0 16px}
+  aside.release ul{list-style:none;border-top:1px solid var(--line)}
+  aside.release li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#333}
+  aside.release a{display:inline-block;margin-top:16px;font-size:14px;border-bottom:1px solid var(--ink)}
 
   /* 常见问题 */
-  .faq{max-width:780px;margin:48px auto 0}
-  details{background:var(--card);border-radius:18px;padding:20px 24px;margin-bottom:12px}
-  summary{font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .faq{margin-top:48px;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:17px;font-weight:500}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;color:var(--sub)}
+  summary::after{content:"+";color:var(--mute);font-weight:300;font-size:22px;line-height:1}
   details[open] summary::after{content:"−"}
-  details p{color:var(--sub);margin-top:12px;font-size:15.5px}
+  details p{color:var(--sub);margin-top:12px;font-size:15px;max-width:820px}
 
-  /* 底部下载 */
-  .final{text-align:center}
-  .final .cta{margin-top:32px}
+  footer{border-top:1px solid var(--line);padding:48px 0 64px;font-size:13px;color:var(--mute)}
+  footer .row1{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer nav{display:flex;gap:22px;flex-wrap:wrap}
+  footer nav a:hover{color:var(--ink)}
+  footer p{margin-top:18px;max-width:860px;line-height:1.8}
 
-  footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--sub);font-size:13px}
-  footer .cols{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}
-  footer .links{display:flex;gap:20px;flex-wrap:wrap}
-  footer a:hover{color:var(--ink)}
-  footer p{margin-top:16px;max-width:820px}
+  .totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.08);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
+  .totop.on{opacity:1;pointer-events:auto}
 
-  @media(max-width:900px){
-    .grid,.privacy{grid-template-columns:1fr 1fr}
-    .steps{grid-template-columns:1fr 1fr}
-    nav .links{display:none}
-  }
-  @media(max-width:620px){
-    .hero{padding-top:56px}
-    .grid,.privacy,.steps,.compare{grid-template-columns:1fr}
-    .unlimited{padding:48px 24px;border-radius:28px;margin:0 12px}
-    .showcase .phone{display:none}
-    .showcase .tv{width:100%}
-    .gallery img{height:440px}
+  @media(max-width:860px){
+    .menu{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fff;padding:18px 24px;gap:16px;border-bottom:1px solid var(--line)}
+    .two,.row,.dlgrid{grid-template-columns:1fr;gap:36px}
+    .row:nth-child(even) .pic{order:0}
+    ol.list li{grid-template-columns:44px 1fr}
+    ol.list p{grid-column:2}
+    .strip img{height:400px}
     section{padding:72px 0}
-    .btn{width:100%;justify-content:center}
   }
 </style>
 </head>
 <body>
 
-<nav>
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="images/icon.png" alt="">TVHub</a>
-    <div class="links">
-      <a href="#unlimited">不限数量安装</a>
-      <a href="#features">功能</a>
-      <a href="#start">开始使用</a>
-      <a href="#privacy">隐私</a>
+    <a class="logo" href="#"><img src="images/icon.png" alt="TVHub 应用图标">TVHub</a>
+    <nav class="menu" id="menu">
+      <a href="#product">产品</a>
+      <a href="#core">核心功能</a>
+      <a href="#steps">使用流程</a>
       <a href="#faq">常见问题</a>
       <a href="https://github.com/jackherex/TVHub">GitHub</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <img class="icon" src="images/icon.png" alt="TVHub 图标">
-    <h1>用手机管理<br>你的 Apple TV</h1>
-    <p class="lead">遥控、看电视画面、装第三方应用。免费 Apple ID、不需要电脑，<b>装多少个都行</b>。</p>
-    <div class="cta">
-      <a class="btn primary" id="dl-android" href="https://github.com/jackherex/TVHub/releases/latest">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23a11.4 11.4 0 00-9.82 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
-        Android 下载 <small id="sz-android"></small>
-      </a>
-      <a class="btn ghost" id="dl-ios" href="https://github.com/jackherex/TVHub/releases/latest">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c.02 2.6 2.28 3.46 2.3 3.47-.02.06-.36 1.24-1.19 2.45-.72 1.05-1.46 2.09-2.63 2.11-1.15.02-1.52-.68-2.83-.68-1.32 0-1.73.66-2.82.7-1.13.04-1.99-1.13-2.71-2.18-1.48-2.14-2.6-6.04-1.09-8.68.75-1.31 2.1-2.14 3.56-2.16 1.11-.02 2.16.75 2.83.75.68 0 1.95-.93 3.29-.79.56.02 2.13.23 3.14 1.7-.08.05-1.87 1.1-1.85 3.28M14.2 4.95c.6-.73 1-1.73.89-2.74-.86.03-1.9.57-2.52 1.3-.55.64-1.04 1.66-.91 2.64.96.08 1.94-.48 2.54-1.2"/></svg>
-        iPhone 下载 <small id="sz-ios"></small>
-      </a>
-    </div>
-    <div class="ver"><span id="ver">免费 · 无广告</span> · <a href="https://github.com/jackherex/TVHub/blob/main/TUTORIAL.md">使用教程</a></div>
-    <div class="showcase">
-      <img class="tv" src="images/09-tv-home.jpg" alt="电视端 TVHub 容器">
-      <img class="phone" src="images/05-apps.jpg" alt="手机端容器管理">
-    </div>
+      <a class="dl" href="#download">下载</a>
+    </nav>
+    <button class="burger" aria-label="打开菜单" onclick="document.getElementById('menu').classList.toggle('open')"><span></span></button>
   </div>
 </header>
 
-<section id="unlimited">
-  <div class="unlimited">
-    <h2>第三方应用，不限数量</h2>
-    <p class="kicker">免费 Apple ID 直接签名，同一时间最多只能装 3 个应用。TVHub 在电视上放一个「容器」，应用都装进容器里运行，只占 1 个名额。</p>
-    <div class="compare">
-      <div>
-        <div class="num">3 个</div>
-        <div class="lbl">免费账号直接安装</div>
-        <ul>
-          <li>每台设备同时最多 3 个应用</li>
-          <li>每 7 天最多注册 10 个 App ID</li>
-          <li>每个应用都要单独续签</li>
-        </ul>
+<main>
+<section class="hero center" style="border-top:0">
+  <div class="wrap">
+    <img class="icon" src="images/icon.png" alt="TVHub 应用图标">
+    <div class="eyebrow">Apple TV 管理工具 · Android / iPhone</div>
+    <h1>让 Apple TV 装上你想要的应用</h1>
+    <div class="tag">TVHub — Apple TV 遥控与第三方应用安装工具</div>
+    <p class="intro">TVHub 用手机遥控 Apple TV、查看电视画面，并用免费 Apple ID 把第三方 tvOS 应用签名装到电视上。应用装进电视端的「TVHub 容器」，不受免费账号 3 个应用的限制，全程不需要电脑。</p>
+    <div class="btns">
+      <a class="btn dark" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>下载 TVHub</a>
+      <a class="btn" href="#core">探索功能</a>
+    </div>
+    <div class="facts"><span>免费</span><span>无需电脑</span><span>不限数量</span><span>tvOS 17+</span><span>Android / iOS 15+</span></div>
+    <img class="shot" src="images/09-tv-home.jpg" alt="电视端 TVHub 容器（示意图）">
+  </div>
+</section>
+
+<section id="product">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">01 / 产品</div>
+      <h2>不止于遥控</h2>
+      <p>TVHub 把遥控、电视画面、应用商城和签名安装整合在一部手机里。以前要电脑、Xcode 和数据线才能做的事，现在连上同一个 Wi‑Fi，在手机上点几下就完成。</p>
+      <p>手机端负责登录、签名和下载；电视端的「TVHub 容器」负责运行应用。两边在局域网里直接通信，不经过任何服务器。</p>
+    </div>
+    <table class="info">
+      <tr><td>开发者</td><td>TVHub</td></tr>
+      <tr><td>手机端</td><td>Android（arm64）、iPhone（iOS 15 及以上）</td></tr>
+      <tr><td>电视端</td><td>Apple TV，tvOS 17 及以上</td></tr>
+      <tr><td>安装包格式</td><td>APK / IPA</td></tr>
+      <tr><td>软件语言</td><td>简体中文</td></tr>
+      <tr><td>电视端协议</td><td>AGPL-3.0（<a href="https://github.com/jackherex/TVHub-Container" style="border-bottom:1px solid">源码</a>）</td></tr>
+      <tr><td>最新版本</td><td id="info-ver">v0.1.0</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="core" class="soft">
+  <div class="wrap">
+    <div class="eyebrow">02 / 核心功能</div>
+    <h2>三件事，做得足够细</h2>
+    <p class="lead">装应用、遥控电视、找应用，是 Apple TV 上最常用也最麻烦的三件事。</p>
+
+    <div class="trio">
+      <div class="row">
+        <div class="pic"><img src="images/05-apps.jpg" alt="容器管理" loading="lazy"></div>
+        <div>
+          <div class="no">01 · UNLIMITED APPS</div>
+          <h3>第三方应用，不限数量</h3>
+          <p>免费 Apple ID 直接签名，每台设备同时最多 3 个应用。TVHub 在电视上放一个容器，应用都装进容器里运行，只占 1 个名额。</p>
+          <div class="big">
+            <div><b>3 个</b><span>免费账号直接安装</span></div>
+            <div class="arrow">→</div>
+            <div><b>不限</b><span>装进 TVHub 容器</span></div>
+          </div>
+          <ul>
+            <li>手机上点「获取」，自动传到电视装好</li>
+            <li>只需每 7 天续签容器这一个</li>
+            <li>证书加密存在手机上重复使用，不会每次重新申请</li>
+          </ul>
+        </div>
       </div>
-      <div class="win">
-        <div class="num">不限</div>
-        <div class="lbl">装进 TVHub 容器</div>
-        <ul>
-          <li>容器里的应用不占名额，只看电视存储空间</li>
-          <li>手机上点「获取」，自动传到电视装好</li>
-          <li>只需要续签容器这一个</li>
-        </ul>
+
+      <div class="row">
+        <div class="pic"><img src="images/02-siri-remote.jpg" alt="仿真遥控" loading="lazy"></div>
+        <div>
+          <div class="no">02 · REMOTE</div>
+          <h3>手机就是遥控器</h3>
+          <p>按键、触控板、仿真遥控三种模式，音量、开关机都在手边；手机键盘直接往电视打字，不用对着屏幕一个个选字母。</p>
+          <ul>
+            <li>查看电视当前画面，画面本身就是触控板</li>
+            <li>横屏全屏，旁边带方向键和常用按键</li>
+            <li>列出电视上所有应用，点一下就在电视上打开</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="pic"><img src="images/03-store.jpg" alt="应用商城" loading="lazy"></div>
+        <div>
+          <div class="no">03 · STORE</div>
+          <h3>来源清楚的应用商城</h3>
+          <p>收录开源和第三方 tvOS 应用：影音、直播、游戏、音乐……每个都标明许可证、来源和源码地址。</p>
+          <ul>
+            <li>安装包从作者的 GitHub 直接下载，不经修改</li>
+            <li>下载完和 GitHub 记录的 SHA-256 核对</li>
+            <li>也能自己添加 GitHub 项目，自动追踪新版本</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="features">
+<section id="more">
   <div class="wrap">
-    <h2>一部手机，全部搞定</h2>
-    <p class="kicker">从遥控到装应用，以前要电脑和 Xcode 才能做的事，现在在手机上点几下。</p>
-    <div class="grid">
-      <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M12 14v4"/></svg></div>
-        <h3>遥控</h3>
-        <p>按键、触控板、仿真遥控三种模式；音量、开关机，手机键盘直接往电视打字。</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3>电视画面</h3>
-        <p>在手机上看电视当前画面，画面本身就是触控板，还能横屏全屏操作。</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg></div>
-        <h3>应用商城</h3>
-        <p>收录开源和第三方 tvOS 应用，每个都标明许可证、来源和源码地址。</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>免费签名</h3>
-        <p>用免费 Apple ID 签名，证书加密存在手机上重复使用，不会每次重新申请。</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>到期续签</h3>
-        <p>剩几天一目了然，到期前在手机上点一下续签，两边连同一个 Wi‑Fi 就行。</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div>
-        <h3>安全下载</h3>
-        <p>安装包从作者的 GitHub 直接下载，下载完和 GitHub 记录的 SHA-256 核对。</p>
-      </div>
+    <div class="eyebrow">03 / 能力清单</div>
+    <h2>还有这些细节</h2>
+    <p class="lead">涉及账号、证书的操作都会先问你。</p>
+    <ol class="list">
+      <li><span class="n">01</span><b>多台电视</b><p>一部手机可以添加多台 Apple TV，随时切换。</p></li>
+      <li><span class="n">02</span><b>到期提醒</b><p>容器还剩几天一目了然，到期前在手机上点一下续签。</p></li>
+      <li><span class="n">03</span><b>后台安装</b><p>点了「获取」可以切去别的页面，下载、传输、安装照常进行。</p></li>
+      <li><span class="n">04</span><b>从手机文件安装</b><p>商城里没有的应用，选一个 tvOS 的 IPA 就能装进容器。</p></li>
+      <li><span class="n">05</span><b>直接安装 IPA</b><p>少数在容器里运行不正常的应用，可以不进容器直接装到电视上。</p></li>
+      <li><span class="n">06</span><b>下载线路</b><p>直连 GitHub 慢时可以自动换加速线路，下载完一样核对校验值。</p></li>
+      <li><span class="n">07</span><b>原生风格电视界面</b><p>容器主屏一行排开，按返回键才出现顶部导航，退出应用自动回到容器。</p></li>
+      <li><span class="n">08</span><b>隐藏邮箱</b><p>设置页可以把 Apple ID 邮箱打码显示，截图分享更放心。</p></li>
+    </ol>
+    <div class="strip" aria-label="截图">
+      <img src="images/01-remote.jpg" alt="遥控" loading="lazy">
+      <img src="images/04-detail.jpg" alt="应用详情" loading="lazy">
+      <img src="images/06-tv-apps.jpg" alt="电视上的应用" loading="lazy">
+      <img src="images/07-settings.jpg" alt="设置" loading="lazy">
+      <img src="images/08-fullscreen.jpg" alt="全屏电视画面" loading="lazy">
     </div>
+    <div class="cap">左右滑动查看更多 · 截图使用演示数据，电视端为示意图</div>
   </div>
-  <div class="gallery" aria-label="截图">
-    <img src="images/01-remote.jpg" alt="遥控">
-    <img src="images/02-siri-remote.jpg" alt="仿真遥控">
-    <img src="images/03-store.jpg" alt="应用商城">
-    <img src="images/04-detail.jpg" alt="应用详情">
-    <img src="images/05-apps.jpg" alt="容器管理">
-    <img src="images/06-tv-apps.jpg" alt="电视上的应用">
-    <img src="images/07-settings.jpg" alt="设置">
-    <img src="images/08-fullscreen.jpg" alt="全屏电视画面">
-  </div>
-  <p class="hint">左右滑动查看更多 · 截图使用演示数据</p>
 </section>
 
-<section id="start">
+<section id="steps" class="soft">
   <div class="wrap">
-    <h2>十分钟上手</h2>
-    <p class="kicker">只需要手机和 Apple TV（tvOS 17 及以上），连同一个 Wi‑Fi。</p>
+    <div class="eyebrow">04 / 使用流程</div>
+    <h2>从安装到第一个应用</h2>
+    <p class="lead">手机和 Apple TV 连同一个 Wi‑Fi，大约十分钟。</p>
     <div class="steps">
-      <div class="step"><h3>安装 TVHub</h3><p>Android 直接装 APK；iPhone 用 SideStore、AltStore 等工具签名安装。</p></div>
-      <div class="step"><h3>添加电视</h3><p>在「设置」里选择电视，输入电视上显示的配对码，就能遥控了。</p></div>
-      <div class="step"><h3>装好容器</h3><p>登录 Apple ID，配对安装通道，把 TVHub 容器装到电视上。</p></div>
-      <div class="step"><h3>装应用</h3><p>去「商城」点「获取」，下载完自动装进容器，点「打开」就能看。</p></div>
+      <div class="step"><span class="n">01</span><div><b>安装 TVHub</b><p>Android 直接安装 APK；iPhone 用 SideStore、AltStore、爱思助手或 TrollStore 签名安装 IPA。</p></div></div>
+      <div class="step"><span class="n">02</span><div><b>添加电视</b><p>在「设置 › 添加 Apple TV」里选择电视，输入电视上显示的配对码。</p></div></div>
+      <div class="step"><span class="n">03</span><div><b>登录并装好容器</b><p>登录 Apple ID（免费账号即可），在电视「遥控器 App 与设备」页面配对安装通道，然后安装 TVHub 容器。</p></div></div>
+      <div class="step"><span class="n">04</span><div><b>发送证书，开始装应用</b><p>连接容器、把证书发到电视，之后在「商城」点「获取」，装好点「打开」。</p></div></div>
     </div>
-    <div class="center"><a class="btn ghost" href="https://github.com/jackherex/TVHub/blob/main/TUTORIAL.md">查看完整教程</a></div>
+    <div class="more"><a href="https://github.com/jackherex/TVHub/blob/main/TUTORIAL.md">查看完整图文教程 →</a></div>
   </div>
 </section>
 
-<section id="privacy">
+<section id="download">
   <div class="wrap">
-    <h2>你的账号，只属于你</h2>
-    <div class="privacy">
-      <div><h3>密码不保存</h3><p>Apple ID 密码只在登录时发给 Apple，不保存、不写日志、不经过第三方服务器。</p></div>
-      <div><h3>证书存在本机</h3><p>证书私钥和配对凭据加密存在手机上，发证书到电视前会先问你。</p></div>
-      <div><h3>局域网直连</h3><p>遥控、容器、安装都在家里的 Wi‑Fi 里直接连电视，不经过任何服务器。</p></div>
+    <div class="eyebrow">05 / 下载</div>
+    <h2>选择你的设备</h2>
+    <p class="lead">免费、无广告。安装包托管在 GitHub。</p>
+    <div class="dlgrid">
+      <div>
+        <a class="dlcard" id="dl-android" href="https://github.com/jackherex/TVHub/releases/latest">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.23a11.4 11.4 0 00-9.82 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+          <div><b>Android</b><span>APK · arm64 · 直接安装</span></div>
+          <span class="go" id="sz-android">下载 →</span>
+        </a>
+        <a class="dlcard" id="dl-ios" href="https://github.com/jackherex/TVHub/releases/latest">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c.02 2.6 2.28 3.46 2.3 3.47-.02.06-.36 1.24-1.19 2.45-.72 1.05-1.46 2.09-2.63 2.11-1.15.02-1.52-.68-2.83-.68-1.32 0-1.73.66-2.82.7-1.13.04-1.99-1.13-2.71-2.18-1.48-2.14-2.6-6.04-1.09-8.68.75-1.31 2.1-2.14 3.56-2.16 1.11-.02 2.16.75 2.83.75.68 0 1.95-.93 3.29-.79.56.02 2.13.23 3.14 1.7-.08.05-1.87 1.1-1.85 3.28M14.2 4.95c.6-.73 1-1.73.89-2.74-.86.03-1.9.57-2.52 1.3-.55.64-1.04 1.66-.91 2.64.96.08 1.94-.48 2.54-1.2"/></svg>
+          <div><b>iPhone</b><span>IPA · iOS 15+ · 需用签名工具安装</span></div>
+          <span class="go" id="sz-ios">下载 →</span>
+        </a>
+        <a class="dlcard" href="https://github.com/jackherex/TVHub-Container">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+          <div><b>电视端源码</b><span>TVHub 容器已内置在 App 里，无需单独下载</span></div>
+          <span class="go">GitHub →</span>
+        </a>
+      </div>
+      <aside class="release">
+        <div class="eyebrow">最新发布</div>
+        <div class="v" id="rel-v">v0.1.0</div>
+        <div class="d" id="rel-d">2026-12-12</div>
+        <ul id="rel-notes">
+          <li>Android 和 iPhone 都能用，遥控 Apple TV、看电视画面</li>
+          <li>免费 Apple ID 签名，应用装进容器，不受 3 个的限制</li>
+          <li>应用商城：标明许可证与来源，下载后校验 SHA-256</li>
+          <li>到期时间一目了然，到期前在手机上续签</li>
+        </ul>
+        <a href="https://github.com/jackherex/TVHub/releases">所有版本与更新说明 →</a>
+      </aside>
     </div>
-    <p class="note">用到的外部服务和各自会收到什么，都列在 <a href="https://github.com/jackherex/TVHub#你的数据">这里</a>，App 的「设置 › 外部服务说明」里也能看到。</p>
   </div>
 </section>
 
-<section id="faq">
+<section id="faq" class="soft">
   <div class="wrap">
-    <h2>常见问题</h2>
+    <div class="eyebrow">06 / 常见问题</div>
+    <h2>使用前值得了解的事</h2>
+    <p class="lead">更多排障说明见<a href="https://github.com/jackherex/TVHub/blob/main/TUTORIAL.md" style="border-bottom:1px solid">使用教程</a>。</p>
     <div class="faq">
+      <details><summary>需要越狱或者电脑吗？</summary><p>都不需要。用免费 Apple ID 签名，全程在手机上操作。</p></details>
       <details><summary>真的能装很多个应用吗？</summary><p>能。免费账号「3 个应用」的限制只算直接装到电视上的应用；装进 TVHub 容器的应用都在容器里运行，不另外占名额，数量只受电视存储空间限制。少数依赖系统扩展或后台服务的应用在容器里可能运行不正常，这类可以单独直接安装。</p></details>
-      <details><summary>要花钱吗？需要电脑吗？</summary><p>不用钱，免费 Apple ID 就行；也不需要电脑和 Xcode，全程在手机上操作。</p></details>
       <details><summary>免费签名能用多久？</summary><p>苹果规定免费账号签名 7 天有效。App 会显示剩余天数，到期前点「续签」即可。</p></details>
-      <details><summary>商城里的应用安全吗？</summary><p>TVHub 只做来源索引：安装包直接从作者的 GitHub 下载，不经修改，也不保证安全，请自行判断。每个应用都标明了是否开源、许可证和源码地址。破解或重新打包的收费应用不收录。</p></details>
-      <details><summary>为什么不在 App Store 上架？</summary><p>给电视装应用这个核心功能不符合苹果的审核规则，所以 iPhone 版需要用签名工具自己安装，方法见教程。</p></details>
-      <details><summary>支持哪些设备？</summary><p>手机：Android（arm64）或 iPhone（iOS 15 及以上）。电视：Apple TV，tvOS 17 及以上。</p></details>
+      <details><summary>我的 Apple ID 安全吗？</summary><p>密码只在登录时发给 Apple，不保存、不写日志、不经过第三方服务器。证书私钥和配对凭据加密存在手机上。用到的外部服务和各自会收到什么，都列在 <a href="https://github.com/jackherex/TVHub#你的数据" style="border-bottom:1px solid">这里</a>。</p></details>
+      <details><summary>商城里的应用安全吗？</summary><p>TVHub 只做来源索引：安装包直接从作者的 GitHub 下载，不经修改，也不保证安全，请自行判断。破解或重新打包的收费应用不收录。</p></details>
+      <details><summary>为什么 iPhone 版不在 App Store？</summary><p>给电视装应用这个核心功能不符合苹果的审核规则，所以需要用 SideStore、AltStore 等签名工具自己安装，方法见教程。</p></details>
     </div>
   </div>
 </section>
-
-<section class="final">
-  <div class="wrap">
-    <h2>现在就试试</h2>
-    <p class="kicker">免费、无广告。</p>
-    <div class="cta">
-      <a class="btn primary" id="dl-android-2" href="https://github.com/jackherex/TVHub/releases/latest">Android 下载</a>
-      <a class="btn ghost" id="dl-ios-2" href="https://github.com/jackherex/TVHub/releases/latest">iPhone 下载</a>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap">
-    <div class="cols">
-      <div class="brand"><img src="images/icon.png" alt="">TVHub</div>
-      <div class="links">
+    <div class="row1">
+      <a class="logo" href="#"><img src="images/icon.png" alt="">TVHub</a>
+      <nav>
         <a href="https://github.com/jackherex/TVHub">GitHub</a>
         <a href="https://github.com/jackherex/TVHub/blob/main/TUTORIAL.md">使用教程</a>
         <a href="https://github.com/jackherex/TVHub/releases">所有版本</a>
         <a href="https://github.com/jackherex/TVHub-Container">电视端源码</a>
         <a href="https://github.com/jackherex/TVHub/issues">反馈问题</a>
-      </div>
+      </nav>
     </div>
     <p>电视端「TVHub 容器」基于 TVContainer / LiveContainer，按 AGPL-3.0 开源。签名安装内核基于 sideloadATV（PolyForm Noncommercial 1.0.0，Required Notice: Copyright (c) 2026 darkshadow）。遥控协议基于 ratv（MIT / Apache-2.0）。TVHub 是免费、非商业项目。</p>
     <p>TVHub 与 Apple Inc. 没有任何关联。Apple、Apple TV、iPhone、tvOS 是 Apple Inc. 的商标。请只安装你有权使用的应用。</p>
   </div>
 </footer>
 
+<a class="totop" id="totop" href="#" aria-label="回到顶部"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
 <script>
-// 下载按钮直接指向最新版本的安装包；查不到时保持指向 Releases 页面。
+addEventListener('scroll', () => document.getElementById('totop').classList.toggle('on', scrollY > 600), {passive: true});
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+// 下载直接指向最新版本的安装包；查不到时保持指向 Releases 页面。
 fetch('https://api.github.com/repos/jackherex/TVHub/releases/latest')
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(rel => {
     const mb = n => (n / 1048576).toFixed(0) + ' MB';
-    const pick = suffix => rel.assets.find(a => a.name.startsWith('TVHub-') && !a.name.startsWith('TVHub-Container') && a.name.endsWith(suffix));
-    const set = (ids, a, sz) => {
+    const pick = s => rel.assets.find(a => a.name.startsWith('TVHub-') && !a.name.startsWith('TVHub-Container') && a.name.endsWith(s));
+    const set = (id, sz, a) => {
       if (!a) return;
-      ids.forEach(id => { const el = document.getElementById(id); if (el) el.href = a.browser_download_url; });
-      const s = document.getElementById(sz); if (s) s.textContent = mb(a.size);
+      document.getElementById(id).href = a.browser_download_url;
+      document.getElementById(sz).textContent = mb(a.size) + ' · 下载 →';
     };
-    set(['dl-android', 'dl-android-2'], pick('-android-arm64.apk'), 'sz-android');
-    set(['dl-ios', 'dl-ios-2'], pick('-ios-unsigned.ipa'), 'sz-ios');
-    document.getElementById('ver').textContent = '最新版本 ' + rel.tag_name + ' · 免费 · 无广告';
+    set('dl-android', 'sz-android', pick('-android-arm64.apk'));
+    set('dl-ios', 'sz-ios', pick('-ios-unsigned.ipa'));
+    document.getElementById('rel-v').textContent = rel.tag_name;
+    document.getElementById('info-ver').textContent = rel.tag_name;
+    document.getElementById('rel-d').textContent = (rel.published_at || '').slice(0, 10);
+    const items = (rel.body || '').split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2).replace(/[*`]/g, ''));
+    if (items.length) {
+      const ul = document.getElementById('rel-notes');
+      ul.replaceChildren(...items.map(t => Object.assign(document.createElement('li'), {textContent: t})));
+    }
   })
   .catch(() => {});
 </script>
