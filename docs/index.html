@@ -57,7 +57,7 @@
   .hero .btns{max-width:560px;margin:0 auto}
   .facts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--mute)}
   .facts span+span::before{content:"·";margin-right:8px}
-  .hero .shot{margin:56px auto 0;width:100%;max-width:900px;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.14)}
+  .hero .tvduo{margin-top:56px}
 
   section{padding:96px 0;border-top:1px solid var(--line)}
   section.soft{background:var(--soft)}
@@ -87,6 +87,29 @@
   .big div b{display:block;font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
   .big div span{font-size:13px;color:var(--mute)}
   .big .arrow{align-self:center;color:var(--mute);font-size:24px}
+
+  /* 设备图：重叠两台 / 并排带说明 */
+  .dev{filter:drop-shadow(0 24px 40px rgba(0,0,0,.16))}
+  .duo{position:relative;width:100%;max-width:520px;aspect-ratio:1/1.02;margin:0 auto}
+  .duo .dev{position:absolute;width:56%}
+  .duo .back{left:2%;top:0}
+  .duo .front{right:2%;top:16%;width:50%}
+  .tvduo{position:relative;width:100%;max-width:620px;margin:0 auto;padding-bottom:24%}
+  .tvduo .tv{width:92%}
+  .tvduo .ph{position:absolute;right:0;top:22%;width:34%}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:640px;margin:48px auto 0;text-align:center}
+  .pair figcaption,.solo figcaption{color:var(--sub);font-size:15px;margin-top:18px;letter-spacing:.06em}
+  .solo{max-width:760px;margin:48px auto 0;text-align:center}
+  .tip{display:flex;gap:12px;color:var(--sub);font-size:14.5px;margin-top:22px;line-height:1.7}
+  .tip svg{flex:none;width:20px;height:20px;margin-top:3px}
+  .feats{margin-top:48px;border-top:1px solid var(--line)}
+  .feats div{padding:26px 0;border-bottom:1px solid var(--line)}
+  .feats b{display:block;font-size:22px;font-weight:500}
+  .feats p{color:var(--sub);margin-top:8px}
+  .center-head{text-align:center}
+  .center-head .lead{margin:0 auto}
+  .center-head .eyebrow{justify-content:center;letter-spacing:.18em;font-size:14px}
+  .center-head .eyebrow::before{display:none}
 
   /* 03 能力清单 */
   ol.list{list-style:none;margin-top:48px;border-top:1px solid var(--line)}
@@ -148,6 +171,8 @@
     .burger{display:block}
     .menu.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fff;padding:18px 24px;gap:16px;border-bottom:1px solid var(--line)}
     .two,.row,.dlgrid{grid-template-columns:1fr;gap:36px}
+    #store .duo{order:2}
+    .pair{gap:16px}
     .row:nth-child(even) .pic{order:0}
     ol.list li{grid-template-columns:44px 1fr}
     ol.list p{grid-column:2}
@@ -163,7 +188,9 @@
     <a class="logo" href="#"><img src="images/icon.png" alt="TVHub 应用图标">TVHub</a>
     <nav class="menu" id="menu">
       <a href="#product">产品</a>
-      <a href="#core">核心功能</a>
+      <a href="#core">不限数量</a>
+      <a href="#remote">遥控</a>
+      <a href="#store">商城</a>
       <a href="#steps">使用流程</a>
       <a href="#faq">常见问题</a>
       <a href="https://github.com/jackherex/TVHub">GitHub</a>
@@ -186,7 +213,10 @@
       <a class="btn" href="#core">探索功能</a>
     </div>
     <div class="facts"><span>免费</span><span>无需电脑</span><span>不限数量</span><span>tvOS 17+</span><span>Android / iOS 15+</span></div>
-    <img class="shot" src="images/09-tv-home.jpg" alt="电视端 TVHub 容器（示意图）">
+    <div class="tvduo">
+      <img class="dev tv" src="devices/09-tv-home.webp" alt="电视端 TVHub 容器（示意图）">
+      <img class="dev ph" src="devices/01-remote.webp" alt="手机遥控">
+    </div>
   </div>
 </section>
 
@@ -212,56 +242,69 @@
 
 <section id="core" class="soft">
   <div class="wrap">
-    <div class="eyebrow">02 / 核心功能</div>
-    <h2>三件事，做得足够细</h2>
-    <p class="lead">装应用、遥控电视、找应用，是 Apple TV 上最常用也最麻烦的三件事。</p>
-
-    <div class="trio">
-      <div class="row">
-        <div class="pic"><img src="images/05-apps.jpg" alt="容器管理" loading="lazy"></div>
-        <div>
-          <div class="no">01 · UNLIMITED APPS</div>
-          <h3>第三方应用，不限数量</h3>
-          <p>免费 Apple ID 直接签名，每台设备同时最多 3 个应用。TVHub 在电视上放一个容器，应用都装进容器里运行，只占 1 个名额。</p>
-          <div class="big">
-            <div><b>3 个</b><span>免费账号直接安装</span></div>
-            <div class="arrow">→</div>
-            <div><b>不限</b><span>装进 TVHub 容器</span></div>
-          </div>
-          <ul>
-            <li>手机上点「获取」，自动传到电视装好</li>
-            <li>只需每 7 天续签容器这一个</li>
-            <li>证书加密存在手机上重复使用，不会每次重新申请</li>
-          </ul>
+    <div class="eyebrow">02 / UNLIMITED APPS</div>
+    <h2>第三方应用，不限数量</h2>
+    <div class="two" style="margin-top:28px;align-items:center">
+      <div>
+        <p class="lead">免费 Apple ID 直接签名，每台设备同时最多 3 个应用。TVHub 在电视上放一个「容器」，应用都装进容器里运行，只占 1 个名额。</p>
+        <div class="big">
+          <div><b>3 个</b><span>免费账号直接安装</span></div>
+          <div class="arrow">→</div>
+          <div><b>不限</b><span>装进 TVHub 容器</span></div>
         </div>
+        <div class="feats">
+          <div><b>点一下就装好</b><p>手机上点「获取」，下载完自动传到电视、装进容器；切去别的页面也照常进行。</p></div>
+          <div><b>只续签一个</b><p>每 7 天续签容器这一个就行，剩几天在「应用」页一目了然。</p></div>
+          <div><b>证书重复使用</b><p>证书加密存在手机上，不会每次重新申请；发证书到电视前会先问你。</p></div>
+        </div>
+        <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><span>少数依赖系统扩展或后台服务的应用在容器里可能运行不正常，这类可以用「直接安装 IPA」单独安装，会占免费账号的名额。</span></div>
       </div>
-
-      <div class="row">
-        <div class="pic"><img src="images/02-siri-remote.jpg" alt="仿真遥控" loading="lazy"></div>
-        <div>
-          <div class="no">02 · REMOTE</div>
-          <h3>手机就是遥控器</h3>
-          <p>按键、触控板、仿真遥控三种模式，音量、开关机都在手边；手机键盘直接往电视打字，不用对着屏幕一个个选字母。</p>
-          <ul>
-            <li>查看电视当前画面，画面本身就是触控板</li>
-            <li>横屏全屏，旁边带方向键和常用按键</li>
-            <li>列出电视上所有应用，点一下就在电视上打开</li>
-          </ul>
-        </div>
+      <div class="duo">
+        <img class="dev back" src="devices/07-settings.webp" alt="设置：容器与签名证书" loading="lazy">
+        <img class="dev front" src="devices/05-apps.webp" alt="容器管理" loading="lazy">
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="row">
-        <div class="pic"><img src="images/03-store.jpg" alt="应用商城" loading="lazy"></div>
-        <div>
-          <div class="no">03 · STORE</div>
-          <h3>来源清楚的应用商城</h3>
-          <p>收录开源和第三方 tvOS 应用：影音、直播、游戏、音乐……每个都标明许可证、来源和源码地址。</p>
-          <ul>
-            <li>安装包从作者的 GitHub 直接下载，不经修改</li>
-            <li>下载完和 GitHub 记录的 SHA-256 核对</li>
-            <li>也能自己添加 GitHub 项目，自动追踪新版本</li>
-          </ul>
+<section id="remote">
+  <div class="wrap">
+    <div class="center-head">
+      <div class="eyebrow">03 / REMOTE</div>
+      <h2>手机就是遥控器</h2>
+      <p class="lead">按键、触控板、仿真遥控三种模式，电视上的应用点一下就打开。</p>
+    </div>
+    <div class="pair">
+      <figure><img class="dev" src="devices/02-siri-remote.webp" alt="仿真遥控" loading="lazy"><figcaption>仿真遥控</figcaption></figure>
+      <figure><img class="dev" src="devices/06-tv-apps.webp" alt="电视上的应用" loading="lazy"><figcaption>电视上的应用</figcaption></figure>
+    </div>
+    <figure class="solo"><img class="dev" src="devices/08-fullscreen.webp" alt="全屏电视画面" loading="lazy"><figcaption>全屏电视画面</figcaption></figure>
+    <div class="feats">
+      <div><b>三种遥控模式</b><p>按键、触控板、仿真 Siri Remote，音量、静音、开关机都在手边。</p></div>
+      <div><b>手机键盘输入</b><p>搜索、登录时直接用手机键盘往电视打字，不用对着屏幕一个个选字母。</p></div>
+      <div><b>看电视画面</b><p>在手机上看电视当前画面，画面本身就是触控板，还能横屏全屏操作。</p></div>
+      <div><b>多台电视</b><p>一部手机可以添加多台 Apple TV，随时切换。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="store" class="soft">
+  <div class="wrap">
+    <div class="eyebrow">04 / STORE</div>
+    <h2>来源清楚的应用商城</h2>
+    <div class="two" style="margin-top:28px;align-items:center">
+      <div class="duo">
+        <img class="dev back" src="devices/03-store.webp" alt="应用商城" loading="lazy">
+        <img class="dev front" src="devices/04-detail.webp" alt="应用详情" loading="lazy">
+      </div>
+      <div>
+        <p class="lead">收录开源和第三方 tvOS 应用：影音、直播、游戏、音乐……每个都标明许可证、来源和源码地址。</p>
+        <div class="feats">
+          <div><b>官方来源直接下载</b><p>安装包从作者的 GitHub Releases 下载，不经修改。</p></div>
+          <div><b>下载后校验</b><p>和 GitHub 记录的 SHA-256 核对，对不上就删掉；直连慢时可以自动换加速线路。</p></div>
+          <div><b>自己添加项目</b><p>商城里没有的应用，从 GitHub 添加后自动追踪新版本，也能从手机文件装进容器。</p></div>
         </div>
+        <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><span>TVHub 只做来源索引，不保证应用安全，请自行判断；破解或重新打包的收费应用不收录。</span></div>
       </div>
     </div>
   </div>
@@ -269,7 +312,7 @@
 
 <section id="more">
   <div class="wrap">
-    <div class="eyebrow">03 / 能力清单</div>
+    <div class="eyebrow">05 / 能力清单</div>
     <h2>还有这些细节</h2>
     <p class="lead">涉及账号、证书的操作都会先问你。</p>
     <ol class="list">
@@ -282,20 +325,12 @@
       <li><span class="n">07</span><b>原生风格电视界面</b><p>容器主屏一行排开，按返回键才出现顶部导航，退出应用自动回到容器。</p></li>
       <li><span class="n">08</span><b>隐藏邮箱</b><p>设置页可以把 Apple ID 邮箱打码显示，截图分享更放心。</p></li>
     </ol>
-    <div class="strip" aria-label="截图">
-      <img src="images/01-remote.jpg" alt="遥控" loading="lazy">
-      <img src="images/04-detail.jpg" alt="应用详情" loading="lazy">
-      <img src="images/06-tv-apps.jpg" alt="电视上的应用" loading="lazy">
-      <img src="images/07-settings.jpg" alt="设置" loading="lazy">
-      <img src="images/08-fullscreen.jpg" alt="全屏电视画面" loading="lazy">
-    </div>
-    <div class="cap">左右滑动查看更多 · 截图使用演示数据，电视端为示意图</div>
   </div>
 </section>
 
-<section id="steps" class="soft">
+<section id="steps">
   <div class="wrap">
-    <div class="eyebrow">04 / 使用流程</div>
+    <div class="eyebrow">06 / 使用流程</div>
     <h2>从安装到第一个应用</h2>
     <p class="lead">手机和 Apple TV 连同一个 Wi‑Fi，大约十分钟。</p>
     <div class="steps">
@@ -308,9 +343,9 @@
   </div>
 </section>
 
-<section id="download">
+<section id="download" class="soft">
   <div class="wrap">
-    <div class="eyebrow">05 / 下载</div>
+    <div class="eyebrow">07 / 下载</div>
     <h2>选择你的设备</h2>
     <p class="lead">免费、无广告。安装包托管在 GitHub。</p>
     <div class="dlgrid">
@@ -347,9 +382,9 @@
   </div>
 </section>
 
-<section id="faq" class="soft">
+<section id="faq">
   <div class="wrap">
-    <div class="eyebrow">06 / 常见问题</div>
+    <div class="eyebrow">08 / 常见问题</div>
     <h2>使用前值得了解的事</h2>
     <p class="lead">更多排障说明见<a href="https://github.com/jackherex/TVHub/blob/main/TUTORIAL.md" style="border-bottom:1px solid">使用教程</a>。</p>
     <div class="faq">
