@@ -12,13 +12,15 @@
 ![手机](https://img.shields.io/badge/%E6%89%8B%E6%9C%BA-Android-525D73?logo=android&logoColor=white&labelColor=2E3136)
 ![电视](https://img.shields.io/badge/Apple%20TV-tvOS%2017%2B-525D73?logo=apple&logoColor=white&labelColor=2E3136)
 
-[下载](https://github.com/jackherex/TVHub/releases) · [不限数量安装](#不限数量安装第三方应用) · [能做什么](#能做什么) · [开始使用](#开始使用) · [你的数据](#你的数据) · [常见问题](#常见问题) · [许可证](#许可证与致谢)
+[下载](https://github.com/jackherex/TVHub/releases/latest) · [教程](TUTORIAL.md) · [不限数量安装](#不限数量安装第三方应用) · [能做什么](#能做什么) · [开始使用](#开始使用) · [你的数据](#你的数据) · [常见问题](#常见问题) · [许可证](#许可证与致谢)
 
 </div>
 
+> [!TIP]
+> 第一次用？看 **[完整使用教程](TUTORIAL.md)**，从安装到装好第一个应用，大约 10 分钟。
+
 > [!NOTE]
-> 现在是**测试版**，功能还在完善，遇到问题欢迎在 [Issues](https://github.com/jackherex/TVHub/issues) 反馈。
-> 本仓库只发布安装包和说明，手机端源码暂不公开；电视端「TVHub 容器」的源码按 AGPL-3.0 另行公开（见[许可证](#许可证与致谢)）。
+> 本仓库只发布安装包和说明，手机端源码暂不公开；电视端「TVHub 容器」的源码按 AGPL-3.0 公开在 [jackherex/TVHub-Container](https://github.com/jackherex/TVHub-Container)。遇到问题欢迎在 [Issues](https://github.com/jackherex/TVHub/issues) 反馈。
 
 <p align="center">
   <img src="docs/images/01-remote.jpg" width="24%" alt="遥控">
@@ -83,10 +85,13 @@ TVHub 的做法是在电视上装一个「TVHub 容器」，其他应用都装�
 
 ## 开始使用
 
-1. 在 [Releases](https://github.com/jackherex/TVHub/releases) 下载 `TVHub-*.apk`，装到 Android 手机上。
+详细图文步骤见 **[使用教程](TUTORIAL.md)**，简单说就是：
+
+1. 在 [Releases](https://github.com/jackherex/TVHub/releases/latest) 下载 `TVHub-*-android-arm64.apk`，装到 Android 手机上。
 2. 手机和 Apple TV 连同一个 Wi‑Fi。打开 TVHub，在「设置 › 添加 Apple TV」里选择电视，输入电视上显示的配对码。
-3. 在「设置」登录 Apple ID（免费账号即可），然后在「应用」页点「安装容器」，把 TVHub 容器装到电视上。
-4. 去「商城」挑应用，点「获取」就会下载并装进容器。
+3. 在「设置」登录 Apple ID（免费账号即可），然后在「应用」页点「安装容器」：先配对安装通道，再把 TVHub 容器装到电视上。
+4. 在电视上打开容器，回手机点「连接容器」，再「把证书发到电视」。
+5. 去「商城」挑应用，点「获取」就会下载并装进容器。
 
 ## 你的数据
 
@@ -140,7 +145,7 @@ TVHub 只做来源索引：安装包直接从作者的 GitHub 下载，不经我
 
 ## 许可证与致谢
 
-- **电视端「TVHub 容器」**：基于 [TVContainer](https://github.com/hubzzzgr/TVContainer) / [LiveContainer](https://github.com/LiveContainer/LiveContainer)，按 **AGPL-3.0** 发布。
+- **电视端「TVHub 容器」**：基于 [TVContainer](https://github.com/hubzzzgr/TVContainer) / [LiveContainer](https://github.com/LiveContainer/LiveContainer)，按 **AGPL-3.0** 发布，源码：[jackherex/TVHub-Container](https://github.com/jackherex/TVHub-Container)。
 - **签名安装内核**：基于 sideloadATV，PolyForm Noncommercial 1.0.0。
   Required Notice: Copyright (c) 2026 darkshadow
 - **遥控协议**：基于 [ratv](https://github.com/henrikwidlund/ratv)（MIT / Apache-2.0）。
