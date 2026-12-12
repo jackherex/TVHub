@@ -4,7 +4,7 @@
 
 **准备**
 
-- Android 手机（arm64，近几年的手机都是）
+- Android 手机（arm64，近几年的手机都是），或 iPhone（iOS 15 及以上）
 - Apple TV，tvOS 17 或更新
 - 一个 Apple ID（免费的就行，建议另外注册一个专门用来签名）
 - 手机和 Apple TV 连**同一个 Wi‑Fi**
@@ -13,9 +13,11 @@
 
 ## 第 1 步：安装 TVHub
 
-在 [Releases](https://github.com/jackherex/TVHub/releases/latest) 下载 `TVHub-*-android-arm64.apk`，在手机上打开安装。
+**Android**：在 [Releases](https://github.com/jackherex/TVHub/releases/latest) 下载 `TVHub-*-android-arm64.apk`，在手机上打开安装。
 
 > 系统提示「不允许安装未知来源应用」时，按提示允许浏览器或文件管理器安装即可。
+
+**iPhone**：见下面的 [iPhone 安装方法](#iphone-安装方法)。装好后的步骤和 Android 完全一样。
 
 ## 第 2 步：添加电视（遥控）
 
@@ -71,6 +73,23 @@
 
 ---
 
+## iPhone 安装方法
+
+苹果不允许直接安装 IPA 文件，要用签名工具装。在 [Releases](https://github.com/jackherex/TVHub/releases/latest) 下载 `TVHub-*-ios-unsigned.ipa`，再任选一种方式：
+
+| 工具 | 适合 | 说明 |
+|---|---|---|
+| **SideStore** | 只有手机、没电脑 | 装好 SideStore 后在里面选择 IPA 安装，用免费 Apple ID 签名，7 天续签一次，可以在手机上直接续 |
+| **AltStore** | 有电脑 | 电脑上运行 AltServer，手机装 AltStore 后选择 IPA 安装，7 天续签一次 |
+| **爱思助手** | 有 Windows 电脑 | 用「IPA 签名」功能签好后安装 |
+| **TrollStore** | 系统版本支持 TrollStore 的手机 | 直接安装，永久有效、不用续签 |
+
+> 免费 Apple ID 每台设备最多同时装 3 个签名应用，TVHub 会占 iPhone 上的 1 个；电视上的名额按电视另算，装进容器的应用本来就不占名额。
+
+第一次打开 TVHub 时，iPhone 会询问是否允许访问「本地网络」，**一定要选允许**，否则搜不到电视。
+
+---
+
 ## 在电视上怎么用
 
 - 打开「TVHub 容器」，用遥控器选应用，按确认打开。
@@ -88,7 +107,7 @@
 
 | 现象 | 处理 |
 |---|---|
-| 搜不到电视 | 确认同一个 Wi‑Fi、电视没休眠；或手动输入电视 IP |
+| 搜不到电视 | 确认同一个 Wi‑Fi、电视没休眠；iPhone 要在「设置 › 隐私与安全性 › 本地网络」里打开 TVHub；或手动输入电视 IP |
 | 配对安装通道失败 | 电视要停在「遥控器 App 与设备」页面，重新开始，电视会显示新的码 |
 | 提示「请在电视上打开 TVHub 容器」 | 在电视上打开容器后再试 |
 | 提示「容器里还没有签名证书」 | 回到「应用」页点「把证书发到电视」 |
